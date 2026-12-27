@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AI SKILL FOR ANTIGRAVITY — EDITORIAL ATELIER DESIGN SYSTEM
+   AI SKILL FOR ANTIGRAVITY: EDITORIAL ATELIER DESIGN SYSTEM
    Digital Chiaroscuro · Zero Pill Capsules · Zero Nested Card Boxes · 60fps Weighted Motion
    ========================================================================== */
 
@@ -365,7 +365,7 @@ body::before {
   gap: 28px;
 }
 
-/* Architectural Sharp Button (NO Pill Capsules — 2px Crisp Editorial Geometry) */
+/* Architectural Sharp Button (NO Pill Capsules: 2px Crisp Editorial Geometry) */
 .poly-btn {
   display: inline-flex;
   align-items: center;
@@ -425,7 +425,7 @@ body::before {
 }
 
 /* ==========================================================================
-   GALLERY CHAPTERS — SHORT INTRO -> UNFRAMED CINEMA PLATES -> DETAILS AT END
+   GALLERY CHAPTERS: SHORT INTRO -> UNFRAMED CINEMA PLATES -> DETAILS AT END
    ========================================================================== */
 .exhibition-spread {
   position: relative;
@@ -525,7 +525,7 @@ body::before {
   gap: clamp(18px, 2.4vw, 28px);
 }
 
-/* Individual Unframed Plate — Curtain Clip-Path Unmask + Chiaroscuro Sheen */
+/* Individual Unframed Plate: Curtain Clip-Path Unmask + Chiaroscuro Sheen */
 .cinema-plate {
   position: relative;
   display: flex;

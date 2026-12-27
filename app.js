@@ -1,5 +1,5 @@
 /**
- * AI SKILL FOR ANTIGRAVITY — WEIGHTED EDITORIAL SCROLL CHOREOGRAPHY
+ * AI SKILL FOR ANTIGRAVITY: WEIGHTED EDITORIAL SCROLL CHOREOGRAPHY
  * Curtain Clip-Path Unmasking · Weighted Lerp Parallax · Digital Chiaroscuro Sheen
  */
 
@@ -42,7 +42,12 @@
 
     resizeCanvas();
 
+    let atmRaf = 0;
     function renderAtmosphere(time) {
+      if (document.hidden) {
+        atmRaf = 0;
+        return;
+      }
       const t = time * 0.00028;
       pointerX += (targetX - pointerX) * 0.035;
       pointerY += (targetY - pointerY) * 0.035;
@@ -72,10 +77,13 @@
         ctx.lineWidth = 1;
         ctx.stroke();
       }
-      window.requestAnimationFrame(renderAtmosphere);
+      atmRaf = window.requestAnimationFrame(renderAtmosphere);
     }
 
-    window.requestAnimationFrame(renderAtmosphere);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !atmRaf) atmRaf = window.requestAnimationFrame(renderAtmosphere);
+    });
+    atmRaf = window.requestAnimationFrame(renderAtmosphere);
   }
 
   /* ------------------------------------------------------------------------
@@ -169,7 +177,12 @@
     }
   }
 
+  let wmRaf = 0;
   function animateWeightedMotion() {
+    if (document.hidden) {
+      wmRaf = 0;
+      return;
+    }
     for (let i = 0; i < plateStates.length; i++) {
       const st = plateStates[i];
       const diff = st.targetY - st.currentY;
@@ -181,9 +194,12 @@
         st.el.style.transform = '';
       }
     }
-    window.requestAnimationFrame(animateWeightedMotion);
+    wmRaf = window.requestAnimationFrame(animateWeightedMotion);
   }
 
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && !prefersReducedMotion && !wmRaf) wmRaf = window.requestAnimationFrame(animateWeightedMotion);
+  });
   window.addEventListener('scroll', computeScrollTargets, { passive: true });
   window.addEventListener('resize', computeScrollTargets, { passive: true });
   computeScrollTargets();
@@ -259,25 +275,34 @@
   const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
   const lightboxTriggers = document.querySelectorAll('[data-lightbox-src]');
 
-  function openLightbox(src, caption) {
+  let lastLightboxTrigger = null;
+
+  function openLightbox(src, caption, triggerEl) {
     if (!lightbox || !lightboxImg) return;
+    lastLightboxTrigger = triggerEl || document.activeElement;
     lightboxImg.src = src;
     if (lightboxCaption) {
       lightboxCaption.textContent = caption || 'AI Skill for Antigravity';
     }
     lightbox.classList.add('is-open');
+    if (lightboxCloseBtn) lightboxCloseBtn.focus();
   }
 
   function closeLightbox() {
-    if (!lightbox) return;
+    if (!lightbox || !lightbox.classList.contains('is-open')) return;
     lightbox.classList.remove('is-open');
+    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+      lastLightboxTrigger.focus();
+      lastLightboxTrigger = null;
+    }
   }
 
   lightboxTriggers.forEach(function (btn) {
     btn.addEventListener('click', function () {
       openLightbox(
         btn.getAttribute('data-lightbox-src'),
-        btn.getAttribute('data-lightbox-caption')
+        btn.getAttribute('data-lightbox-caption'),
+        btn
       );
     });
   });
@@ -295,7 +320,7 @@
   });
 
   /* ------------------------------------------------------------------------
-   * 5. DIRECT WHATSAPP ORDER CONCIERGE (085217124804)
+   * 5. DIRECT WHATSAPP ORDER CONCIERGE (@IlhamXkyo)
    * ------------------------------------------------------------------------ */
   const conciergeForm = document.getElementById('wa-concierge-form');
   const packageSelect = document.getElementById('package-select');
@@ -321,8 +346,8 @@
 
     conciergeFeedback.className = note ? 'field-feedback' : 'field-feedback is-empty';
     conciergeFeedback.textContent = note
-      ? `Pesan WhatsApp: "kak mau pesan paket yang ini: ${pkg} — ${note}"`
-      : `Pesan WhatsApp: "kak mau pesan paket yang ini: ${pkg}"`;
+      ? `Format pesanan: "kak mau pesan paket yang ini: ${pkg}: ${note}"`
+      : `Format pesanan: "kak mau pesan paket yang ini: ${pkg}"`;
   }
 
   if (packageSelect) packageSelect.addEventListener('change', updatePreviewMessage);
@@ -342,11 +367,16 @@
       }
 
       const rawText = note
-        ? `kak mau pesan paket yang ini: ${pkg} — ${note}`
-        : `kak mau pesan paket yang ini: ${pkg}`;
-      const waUrl = `https://wa.me/6285217124804?text=${encodeURIComponent(rawText)}`;
-
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
+        ? `Halo Ilham, saya ingin memesan: ${pkg} (${note})`
+        : `Halo Ilham, saya ingin memesan: ${pkg}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rawText).catch(function () {});
+      }
+      if (conciergeFeedback) {
+        conciergeFeedback.className = 'field-feedback';
+        conciergeFeedback.textContent = 'Format pesanan disalin. Silakan hubungi @IlhamXkyo di GitHub.';
+      }
+      window.open('https://github.com/IlhamXkyo', '_blank', 'noopener,noreferrer');
 
       window.setTimeout(function () {
         if (conciergeSubmitBtn) {
